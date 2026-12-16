@@ -52,11 +52,12 @@ src/
 
 ## 如何导入真实数据
 
-1. **真实几何**：对照原始楼层平面图，修改 `src/data/geometry.ts`。房间数量、位置不限（组件不假设规则网格）。走廊/楼梯/电梯画进对应数组即可。替换前地图明确显示「示意布局 · 待与真实楼层平面核对」。
-2. **真实房间数据**：修改 `src/data/rooms.ts` 的 `roomRecords`。真实房间号确认后，保持后缀与几何 key 一致；属性填 `shared`（各层相同）或 `byFloor`（按层不同）。
-3. **新增属性**：在 `RoomAttributes` 加可选字段，在 `RoomDetailSheet` 加一行 `Row`；缺失自动隐藏。
-4. **楼层配置**：`FLOOR_IDS`（`src/types.ts`）；房间号规则如变化改 `roomIdOf` / `parseRoomQuery`。
-5. **联系邮箱**：`ContactFooter.tsx` 的 `DEVELOPER_EMAIL`。
+1. **地图底图（已接入）**：`public/maps/practice_room_floorplan_clean_2d.{svg,png}` 是清理后的真实平面栅格底图（viewBox 0 0 2464 744，透视校正，未虚构房间数据）。`FloorMap` 将其作为底图层渲染（`FloorPlanGeometry.base`）。**注意：该 SVG 为栅格底图，不含任何描摹的矢量房间路径**。
+2. **几何数据变更说明（本次）**：`src/data/geometry.ts` 的 canvas 改为真实底图尺寸（2464×744）；占位的走廊/楼梯/电梯假图形已移除（真实底图中可见，避免误导）；房间命中区仍为**未核对的虚线占位矩形**（数量/位置与真实房间无关），仅用于保住选中/搜索/跨层交互。逐间描摹核对后，用真实多边形（key = 2 位后缀）替换 `rooms` 数组，UI 无需改动。
+3. **真实房间数据**：修改 `src/data/rooms.ts` 的 `roomRecords`。真实房间号确认后，保持后缀与几何 key 一致；属性填 `shared`（各层相同）或 `byFloor`（按层不同）。**房间编号尚未调查，当前后缀不是真实房号。**
+4. **新增属性**：在 `RoomAttributes` 加可选字段，在 `RoomDetailSheet` 加一行 `Row`；缺失自动隐藏。
+5. **楼层配置**：`FLOOR_IDS`（`src/types.ts`）；房间号规则如变化改 `roomIdOf` / `parseRoomQuery`。
+6. **联系邮箱**：`ContactFooter.tsx` 的 `DEVELOPER_EMAIL`。
 
 ## 测试结果（2026-12-12 浏览器实测）
 

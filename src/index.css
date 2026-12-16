@@ -111,7 +111,7 @@ body { background: var(--bg); -webkit-font-smoothing: antialiased; }
   fill: var(--text);
   pointer-events: none;
 }
-.map-hint { font-size: 11px; fill: var(--muted); pointer-events: none; }
+.map-hint { font-size: 26px; fill: var(--accent); opacity: 0.85; pointer-events: none; }
 
 .corridor-rect { fill: #fbfbfc; stroke: #d8dce3; stroke-width: 1; }
 .service-rect { fill: #eef1f6; stroke: #b6bfcc; stroke-width: 1; }

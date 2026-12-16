@@ -2,10 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FloorId, FloorPlanGeometry, RoomSuffix } from '../types';
 import { roomIdOf } from '../types';
 
-const NEUTRAL_FILL = '#f2f4f7';
+const NEUTRAL_FILL = 'rgba(10, 102, 194, 0.04)';
 const ROOM_STROKE = '#8a93a3';
-const CORRIDOR_STROKE = '#d8dce3';
-const SERVICE_STROKE = '#b6bfcc';
 const ACCENT = '#0a66c2';
 
 interface Props {
@@ -124,22 +122,23 @@ export default function FloorMap({ floorId, geometry, selectedSuffix, onSelectRo
           <rect
             x={0} y={0}
             width={geometry.canvas.width} height={geometry.canvas.height}
-            fill="#fafafa" stroke="#d9d9d9" rx={8}
+            fill="#ffffff" stroke="#d9d9d9" rx={8}
           />
-          <text x={12} y={24} className="map-hint">示意布局 · 待与真实楼层平面核对</text>
+          {geometry.base && (
+            <image
+              href={geometry.base.src}
+              x={0} y={0}
+              width={geometry.base.width}
+              height={geometry.base.height}
+              preserveAspectRatio="none"
+            />
+          )}
+          <text x={16} y={40} className="map-hint">
+            真实平面底图 · 虚线命中区为待核对占位，不代表真实房间边界
+          </text>
           {renderRects(geometry.corridors, 'corridor-rect')}
           {renderRects(geometry.stairs, 'service-rect')}
           {renderRects(geometry.elevators, 'service-rect')}
-          <text
-            x={geometry.stairs[0]?.x != null ? geometry.stairs[0].x + 40 : 0}
-            y={geometry.stairs[0] ? geometry.stairs[0].y + 34 : 0}
-            textAnchor="middle" className="service-label"
-          >楼梯</text>
-          <text
-            x={geometry.elevators[0] ? geometry.elevators[0].x + 25 : 0}
-            y={geometry.elevators[0] ? geometry.elevators[0].y + 44 : 0}
-            textAnchor="middle" className="service-label"
-          >电梯</text>
           {geometry.rooms.map(({ suffix, x, y, width, height }) => {
             const selected = suffix === selectedSuffix;
             return (
@@ -153,9 +152,10 @@ export default function FloorMap({ floorId, geometry, selectedSuffix, onSelectRo
               >
                 <rect
                   width={width} height={height} rx={6}
-                  fill={selected ? '#e3eefb' : NEUTRAL_FILL}
+                  fill={selected ? 'rgba(10, 102, 194, 0.14)' : NEUTRAL_FILL}
                   stroke={selected ? ACCENT : ROOM_STROKE}
-                  strokeWidth={selected ? 2.5 : 1.2}
+                  strokeWidth={selected ? 3 : 1.2}
+                  strokeDasharray={selected ? undefined : '7 5'}
                 />
                 <text
                   x={width / 2} y={height / 2}
@@ -170,9 +170,8 @@ export default function FloorMap({ floorId, geometry, selectedSuffix, onSelectRo
         </g>
       </svg>
       <div className="map-legend">
-        <span className="legend-item"><i style={{ background: ROOM_STROKE }} />琴房</span>
-        <span className="legend-item"><i style={{ background: CORRIDOR_STROKE }} />走廊</span>
-        <span className="legend-item"><i style={{ background: SERVICE_STROKE }} />楼梯 / 电梯</span>
+        <span className="legend-item"><i style={{ background: 'transparent', border: '1.5px dashed #8a93a3', width: 12, height: 12 }} />琴房命中区（待核对占位）</span>
+        <span className="legend-item"><i style={{ background: '#0a66c2' }} />选中</span>
       </div>
     </div>
   );

@@ -27,12 +27,16 @@ export interface RoomGeometry extends Rect {
   suffix: RoomSuffix;
 }
 
-/**
- * Shared physical floor plan. ⚠️ Current contents are clearly-labeled
- * PLACEHOLDERS until the real floor plan is matched.
- */
+/** Shared physical floor plan geometry + optional real raster base layer. */
 export interface FloorPlanGeometry {
   canvas: { width: number; height: number };
+  /** real floor-plan image used as the visual base layer (raster-backed) */
+  base?: {
+    src: string;
+    width: number;
+    height: number;
+    note?: string;
+  };
   rooms: RoomGeometry[];
   corridors: Rect[];
   stairs: Rect[];
